@@ -78,8 +78,10 @@ def reprice_item(
         if prefix:
             pyautogui.typewrite(prefix, interval=timing.type_interval)
             _random_delay(timing.action_delay_min, timing.action_delay_max)
+            pyautogui.press("enter")  # confirm dropdown selection
+            _random_delay(timing.action_delay_min, timing.action_delay_max)
 
-    # Confirm
+    # Confirm dialog
     pyautogui.press("enter")
 
 
