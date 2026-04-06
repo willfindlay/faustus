@@ -1,0 +1,21 @@
+# faustus configuration
+# Copy to config.yaml and adjust as needed.
+
+# League names for poe.ninja exchange rate lookups
+poe1_league: "Mirage"
+poe2_league: "Vaal"
+
+# Price multiplier per keypress (0.85 = 15% off each time)
+discount: 0.85
+
+# Hotkey to trigger reprice (only fires when PoE is focused)
+hotkey: "f2"
+
+# Timing delays in seconds (tune if actions are too fast/slow)
+timing:
+  post_copy_delay: 0.25
+  post_rightclick_delay: 0.3
+  post_tab_delay: 0.6
+  type_interval: 0.05
+  action_delay_min: 0.1
+  action_delay_max: 0.25
