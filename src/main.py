@@ -135,12 +135,21 @@ def main() -> int:
         ("poe1", config.poe1_league),
         ("poe2", config.poe2_league),
     ]:
+        chain = currency_chain(game)
         try:
-            chain = currency_chain(game)
             get_exchange_rate(game, league, chain[0], chain[-1])
-            logger.info("Cached %s exchange rates (%s).", game, league)
         except (ConnectionError, LookupError) as e:
             logger.warning("Could not fetch %s rates: %s (will retry later)", game, e)
+            continue
+        logger.info("Cached %s exchange rates (%s).", game, league)
+        print(f"  {game.upper()} rates ({league}):")
+        for from_cur, to_cur in zip(chain, chain[1:]):
+            try:
+                rate = get_exchange_rate(game, league, from_cur, to_cur)
+                print(f"    1 {from_cur} = {rate:.2f} {to_cur}")
+            except (ConnectionError, LookupError) as e:
+                print(f"    1 {from_cur} -> {to_cur}: unavailable ({e})")
+    print("=" * 50)
 
     trigger_event = threading.Event()
 
