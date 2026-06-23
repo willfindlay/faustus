@@ -45,7 +45,7 @@ class Config:
     """Top-level configuration for faustus."""
 
     poe1_league: str = "Mirage"
-    poe2_league: str = "Vaal"
+    poe2_league: str = "Runes of Aldur"
     discount: float = 0.85
     hotkey: str = "f2"
     timing: TimingConfig = field(default_factory=TimingConfig)

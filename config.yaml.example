@@ -3,7 +3,7 @@
 
 # League names for poe.ninja exchange rate lookups
 poe1_league: "Mirage"
-poe2_league: "Vaal"
+poe2_league: "Runes of Aldur"
 
 # Price multiplier per keypress (0.85 = 15% off each time)
 discount: 0.85

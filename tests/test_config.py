@@ -62,7 +62,7 @@ class TestConfig:
     def test_defaults(self) -> None:
         c = Config()
         assert c.poe1_league == "Mirage"
-        assert c.poe2_league == "Vaal"
+        assert c.poe2_league == "Runes of Aldur"
         assert c.discount == 0.85
         assert c.hotkey == "f2"
         assert isinstance(c.timing, TimingConfig)
