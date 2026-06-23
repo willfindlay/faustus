@@ -3,15 +3,14 @@
 from src.pricing import Action, PriceResult, compute_new_price
 
 POE1_CHAIN = ["mirror", "divine", "chaos"]
-POE2_CHAIN = ["mirror", "divine", "chaos", "exalted"]
+POE2_CHAIN = ["mirror", "divine", "exalted"]
 
 # Simple rate lookup: 1 mirror = 800 divine, 1 divine = 200 chaos
-# For PoE2: 1 mirror = 800 divine, 1 divine = 150 chaos, 1 chaos = 10 exalted
+# For PoE2: 1 mirror = 800 divine, 1 divine = 150 exalted
 RATES = {
     ("mirror", "divine"): 800.0,
     ("divine", "chaos"): 200.0,
     ("divine", "exalted"): 150.0,
-    ("chaos", "exalted"): 10.0,
 }
 
 
@@ -63,10 +62,10 @@ class TestCurrencyConversion:
         result = compute_new_price(1, "mirror", 0.85, POE1_CHAIN, mock_rate)
         assert result == PriceResult(Action.REPRICE, 680, "divine")
 
-    def test_poe2_chaos_to_exalted(self) -> None:
-        # floor(1 * 0.85) = 0, convert: floor(1 * 10) = 10, floor(10 * 0.85) = 8
-        result = compute_new_price(1, "chaos", 0.85, POE2_CHAIN, mock_rate)
-        assert result == PriceResult(Action.REPRICE, 8, "exalted")
+    def test_poe2_divine_to_exalted(self) -> None:
+        # floor(1 * 0.85) = 0, convert: floor(1 * 150) = 150, floor(150 * 0.85) = 127
+        result = compute_new_price(1, "divine", 0.85, POE2_CHAIN, mock_rate)
+        assert result == PriceResult(Action.REPRICE, 127, "exalted")
 
 
 class TestMoveToInventory:

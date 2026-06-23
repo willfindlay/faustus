@@ -14,7 +14,6 @@ POE1_PREFIXES: dict[str, str] = {"mirror": "m", "divine": "d", "chaos": "c"}
 POE2_PREFIXES: dict[str, str] = {
     "mirror": "m",
     "divine": "d",
-    "chaos": "c",
     "exalted": "e",
 }
 

@@ -14,7 +14,7 @@ POE1_API_URL = "https://poe.ninja/poe1/api/economy/exchange/current/overview"
 POE2_API_URL = "https://poe.ninja/poe2/api/economy/exchange/current/overview"
 
 POE1_CHAIN = ["mirror", "divine", "chaos"]
-POE2_CHAIN = ["mirror", "divine", "chaos", "exalted"]
+POE2_CHAIN = ["mirror", "divine", "exalted"]
 
 _USER_AGENT = "faustus/0.1.0"
 

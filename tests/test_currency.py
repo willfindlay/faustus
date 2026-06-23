@@ -43,7 +43,7 @@ class TestCurrencyChain:
         assert currency_chain("poe1") == ["mirror", "divine", "chaos"]
 
     def test_poe2_chain(self) -> None:
-        assert currency_chain("poe2") == ["mirror", "divine", "chaos", "exalted"]
+        assert currency_chain("poe2") == ["mirror", "divine", "exalted"]
 
 
 class TestGetExchangeRate:
